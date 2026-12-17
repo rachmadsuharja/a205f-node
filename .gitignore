@@ -1,0 +1,16 @@
+/target/
+/data/
+/logs/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+.idea/
+.vscode/
