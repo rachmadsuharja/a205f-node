@@ -1,0 +1,42 @@
+[package]
+name = "a205f-node"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A secure, lightweight self-hosted Rust API server for Android/Termux devices."
+license = "MIT"
+repository = "https://github.com/rachmadsuharja/a205f-node"
+readme = "README.md"
+keywords = ["android", "termux", "server", "axum", "sqlite"]
+categories = ["web-programming::http-server", "database"]
+
+[dependencies]
+axum = { version = "0.8", features = ["macros"] }
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+http = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "sqlite", "migrate", "macros"] }
+subtle = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "net", "fs", "time"] }
+tower = { version = "0.5", features = ["limit"] }
+tower-http = { version = "0.6", features = ["trace", "cors", "compression-gzip", "request-id", "limit"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 4
+strip = true
+panic = "abort"
+
+[profile.dev]
+debug = 1
