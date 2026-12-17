@@ -27,13 +27,13 @@ pub struct HealthResponse {
 }
 
 #[derive(Serialize)]
-struct NotesListResponse {
+pub struct NotesListResponse {
     data: Vec<Note>,
     pagination: Pagination,
 }
 
 #[derive(Serialize)]
-struct Pagination {
+pub struct Pagination {
     limit: i64,
     offset: i64,
 }

@@ -81,9 +81,6 @@ mod tests {
 
     #[test]
     fn parses_process_rss() {
-        assert_eq!(
-            parse_rss("Name:\ttest\nVmRSS:\t42 kB\n"),
-            Some(43_008)
-        );
+        assert_eq!(parse_rss("Name:\ttest\nVmRSS:\t42 kB\n"), Some(43_008));
     }
 }

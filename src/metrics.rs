@@ -24,15 +24,15 @@ pub struct Metrics {
 impl Metrics {
     pub fn render(&self) -> String {
         format!(
-            "# HELP a20_node_http_requests_total Total HTTP requests handled.\n\
-             # TYPE a20_node_http_requests_total counter\n\
-             a20_node_http_requests_total {}\n\
-             # HELP a20_node_http_server_errors_total HTTP responses with status 5xx.\n\
-             # TYPE a20_node_http_server_errors_total counter\n\
-             a20_node_http_server_errors_total {}\n\
-             # HELP a20_node_http_request_duration_milliseconds_total Cumulative request duration in milliseconds.\n\
-             # TYPE a20_node_http_request_duration_milliseconds_total counter\n\
-             a20_node_http_request_duration_milliseconds_total {}\n",
+            "# HELP a205f_node_http_requests_total Total HTTP requests handled.\n\
+             # TYPE a205f_node_http_requests_total counter\n\
+             a205f_node_http_requests_total {}\n\
+             # HELP a205f_node_http_server_errors_total HTTP responses with status 5xx.\n\
+             # TYPE a205f_node_http_server_errors_total counter\n\
+             a205f_node_http_server_errors_total {}\n\
+             # HELP a205f_node_http_request_duration_milliseconds_total Cumulative request duration in milliseconds.\n\
+             # TYPE a205f_node_http_request_duration_milliseconds_total counter\n\
+             a205f_node_http_request_duration_milliseconds_total {}\n",
             self.requests_total.load(Ordering::Relaxed),
             self.server_errors_total.load(Ordering::Relaxed),
             self.request_duration_micros_total.load(Ordering::Relaxed) / 1_000,
