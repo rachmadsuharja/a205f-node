@@ -17,8 +17,7 @@ use tower_http::{
 };
 
 use crate::{
-    auth,
-    handlers,
+    auth, handlers,
     metrics::{self, Metrics},
 };
 
@@ -87,10 +86,7 @@ pub fn build_router(
                 Method::DELETE,
                 Method::OPTIONS,
             ])
-            .allow_headers([
-                header::CONTENT_TYPE,
-                HeaderName::from_static("x-api-key"),
-            ])
+            .allow_headers([header::CONTENT_TYPE, HeaderName::from_static("x-api-key")])
     };
 
     let public = Router::new()
@@ -114,10 +110,7 @@ pub fn build_router(
         ))
         .layer(CompressionLayer::new())
         .layer(cors)
-        .layer(SetRequestIdLayer::new(
-            request_id.clone(),
-            MakeRequestUuid,
-        ))
+        .layer(SetRequestIdLayer::new(request_id.clone(), MakeRequestUuid))
         .layer(PropagateRequestIdLayer::new(request_id))
         .layer(TraceLayer::new_for_http())
 }

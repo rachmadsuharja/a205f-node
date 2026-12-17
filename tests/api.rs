@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use a20_node::{
+use a205f_node::{
     app::{build_router, AppState},
     db,
 };
@@ -84,9 +84,7 @@ async fn authenticated_client_can_create_update_read_and_delete_notes() {
     let created = app.clone().oneshot(create).await.unwrap();
     assert_eq!(created.status(), StatusCode::CREATED);
 
-    let created_body = to_bytes(created.into_body(), 1024 * 1024)
-        .await
-        .unwrap();
+    let created_body = to_bytes(created.into_body(), 1024 * 1024).await.unwrap();
     let created_json: serde_json::Value = serde_json::from_slice(&created_body).unwrap();
     let note_id = created_json["id"].as_str().expect("note id").to_owned();
 
